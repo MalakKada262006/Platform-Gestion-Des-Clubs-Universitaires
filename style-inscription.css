@@ -1,0 +1,214 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+body {
+    background: 
+        linear-gradient(rgba(15,32,39,0.75), rgba(44,83,100,0.85)),
+        url('background.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: white;
+}
+
+.statut-section {
+    display: flex;
+    justify-content: center;
+    padding: 0 40px 10px 40px;
+}
+
+.statut-box {
+    width: 560px;
+    background: rgba(0,0,0,0.55);
+    border: 1px solid rgba(0,247,255,0.25);
+    border-radius: 15px;
+    padding: 24px 28px;
+}
+
+.statut-box h2 {
+    font-size: 18px;
+    color: #00f7ff;
+    margin-bottom: 16px;
+}
+
+.statut-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.statut-row input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    background: rgba(255,255,255,0.92);
+    color: #111;
+}
+
+.btn-check {
+    padding: 10px 22px;
+    background: #00f7ff;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    color: #0a1a2a;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+.btn-check:hover { background: #00ccd4; }
+
+#statutResult { margin-top: 14px; display: none; }
+
+.result-card {
+    background: rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid transparent;
+}
+
+.result-card .info { line-height: 1.6; }
+.result-card .info .name  { font-weight: bold; font-size: 15px; }
+.result-card .info .club  { font-size: 13px; color: #aacdd4; }
+.result-card .info .date  { font-size: 12px; color: #7a9aaa; }
+
+.badge {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+    white-space: nowrap;
+}
+.badge.en_attente { background: rgba(255,193,7,0.18);  color: #ffc107; border: 1px solid #ffc107; }
+.badge.accepte    { background: rgba(40,167,69,0.18);  color: #28d67a; border: 1px solid #28d67a; }
+.badge.refuse     { background: rgba(220,53,69,0.18);  color: #ff6b7a; border: 1px solid #ff6b7a; }
+
+.result-card.en_attente { border-left-color: #ffc107; }
+.result-card.accepte    { border-left-color: #28d67a; }
+.result-card.refuse     { border-left-color: #ff6b7a; }
+
+.statut-error {
+    color: #ff6b7a;
+    font-size: 13px;
+    padding: 8px 12px;
+    background: rgba(220,53,69,0.12);
+    border-radius: 8px;
+    border: 1px solid rgba(220,53,69,0.3);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 40px 0;
+    gap: 14px;
+}
+.divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    max-width: 200px;
+    height: 1px;
+    background: rgba(0,247,255,0.2);
+}
+.divider span {
+    color: rgba(0,247,255,0.5);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.success-msg {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #28a745;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-weight: bold;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+}
+
+.logo {
+    width: 150px;
+}
+
+.nav-links a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.nav-links a.active {
+    color: #00f7ff;
+    border-bottom: 2px solid #00f7ff;
+    padding-bottom: 5px;
+}
+
+.hero {
+    height: 30vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+.add-member-form {
+    width: 300px;
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.add-member-form form {
+    display: flex;
+    flex-direction: column;
+}
+
+.add-member-form input,
+.add-member-form select {
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px;
+    background: #00f7ff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}

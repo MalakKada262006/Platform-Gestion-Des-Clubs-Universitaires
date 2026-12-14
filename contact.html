@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Université Cadi Ayyad</title>
+<link rel="stylesheet" href="style-contact.css">
+</head>
+
+<body>
+
+<div class="navbar">
+    <img src="logo-uca.svg" class="logo">
+    <div class="nav-links">
+        <a href="index.Html">Accueil</a>
+        <a href="Inscription.html">Inscription</a>
+        <a href="#">Activités</a>
+        <a href="contact.html" class="active">Contact</a>
+    </div>
+</div>
+
+<section class="hero">
+    <h1>Contactez-nous</h1>
+</section>
+
+<div class="container">
+
+    <div class="contact-form">
+        <h2>Envoyer un message</h2>
+
+        <form id="contactForm">
+            <input type="text"  name="nom_complet"   placeholder="Nom complet" required>
+            <input type="email" name="email"          placeholder="Email"       required>
+
+            <select name="club_concerne" required>
+              <option value="" disabled selected hidden>Club concerné</option>
+                <option>Club E-team</option>
+                <option>Club IA</option>
+                <option>Club Santé</option>
+                <option>Club Agora</option>
+                <option>Club Économie</option>
+                <option>Club Astronomie</option>
+                <option>Club Enactus</option>
+            </select>
+
+            <input type="text" name="sujet" placeholder="Sujet" required>
+            <textarea name="message" placeholder="Votre message..." rows="5" required></textarea>
+
+            <button type="submit">Envoyer</button>
+        </form>
+    </div>
+
+    <div class="contact-info">
+        <h2>Informations</h2>
+        <p>Club Agora:</p>
+        <p>📧 Agora2023@gmail.com</p>
+        <br>
+        <p>Club AI:</p>
+        <p>📧 inteliArtificiel@gmail.com</p>
+        <br>
+        <p>Club Santé:</p>
+        <p>📧 Santé2022@gmail.com</p>
+        <br>
+        <p>Club E-team:</p>
+        <p>📧 E-team23@gmail.com</p>
+        <br>
+        <p>Club Économie:</p>
+        <p>📧 Écono22@gmail.com</p>
+        <br>
+        <p>Club Astronomie:</p>
+        <p>📧 Astroclub@gmail.com</p>
+        <br>
+        <p>Club Enactus:</p>
+        <p>📧 clubEnactus@gmail.com</p>
+    </div>
+
+</div>
+
+<div id="successMessage" class="success-message" style="display:none;">
+    <p>Message envoyé avec succès ✔</p>
+</div>
+<div id="errorMessage" class="success-message" style="background:#e74c3c; display:none;">
+    <p id="errorText">Erreur</p>
+</div>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    fetch("save_message.php", {
+        method: "POST",
+        body: new FormData(this)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            let ok = document.getElementById("successMessage");
+            ok.style.display = "block";
+            setTimeout(() => { ok.style.display = "none"; }, 3000);
+            document.getElementById("contactForm").reset();
+        } else {
+            document.getElementById("errorText").textContent = data.message;
+            let err = document.getElementById("errorMessage");
+            err.style.display = "block";
+            setTimeout(() => { err.style.display = "none"; }, 4000);
+        }
+    })
+    .catch(() => alert("Erreur de connexion au serveur."));
+});
+</script>
+
+</body>
+</html>

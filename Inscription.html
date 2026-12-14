@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Inscription aux clubs</title>
+<link rel="stylesheet" href="style-inscription.css">
+</head>
+
+<body>
+
+<div id="successMsg" class="success-msg" style="display:none;">
+    Demande enregistrée ✔
+</div>
+<div id="errorMsg" class="success-msg" style="background:#e74c3c; display:none;">
+    <span id="errorText"></span>
+</div>
+
+<div class="navbar">
+    <img src="logo-uca.svg" class="logo">
+    <div class="nav-links">
+        <a href="index.Html">Accueil</a>
+        <a href="Inscription.html" class="active">Inscription</a>
+        <a href="#">Activités</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</div>
+
+<section class="hero">
+    <h1>Inscription aux clubs</h1>
+</section>
+
+<div class="statut-section">
+    <div class="statut-box">
+        <h2>🔍 Vérifier mon statut d'inscription</h2>
+        <div class="statut-row">
+            <input type="text"  id="checkCnie"  placeholder="Votre CNIE">
+            <input type="email" id="checkEmail" placeholder="Votre Email">
+            <button class="btn-check" onclick="verifierStatut()">Vérifier</button>
+        </div>
+        <div id="statutResult"></div>
+    </div>
+</div>
+
+<div class="divider"><span>— Nouvelle demande d'inscription —</span></div>
+
+<div class="container">
+    <div class="add-member-form">
+        <h2>Demande d'intégration</h2>
+        <form id="memberForm">
+            <input type="text"  name="nom"         placeholder="Nom"      required>
+            <input type="text"  name="prenom"      placeholder="Prénom"   required>
+            <input type="text"  name="numero"      placeholder="Numéro"   required>
+            <input type="text"  name="cnie"        placeholder="CNIE"     required>
+            <select name="club_desire" required>
+                <option disabled selected hidden>Club désiré</option>
+                <option>Club Agora</option>
+                <option>Club Économie</option>
+                <option>Club Astronomie</option>
+                <option>Club Santé</option>
+                <option>Club E-team</option>
+                <option>Club IA</option>
+                <option>Club Enactus</option>
+            </select>
+            <input type="email" name="email" placeholder="Email" required>
+            <button type="submit">Envoyer</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function verifierStatut() {
+    const cnie  = document.getElementById("checkCnie").value.trim();
+    const email = document.getElementById("checkEmail").value.trim();
+    const result = document.getElementById("statutResult");
+
+    if (!cnie || !email) {
+        result.style.display = "block";
+        result.innerHTML = `<div class="statut-error">⚠️ Veuillez entrer votre CNIE et votre email.</div>`;
+        return;
+    }
+
+    result.style.display = "block";
+    result.innerHTML = `<div style="color:#aacdd4;font-size:13px;">Recherche en cours...</div>`;
+
+    const fd = new FormData();
+    fd.append("cnie", cnie);
+    fd.append("email", email);
+
+    fetch("check_statut.php", { method: "POST", body: fd })
+        .then(r => r.json())
+        .then(data => {
+            if (!data.success) {
+                result.innerHTML = `<div class="statut-error">❌ ${data.message}</div>`;
+                return;
+            }
+            const labels = { en_attente: "⏳ En attente", accepte: "✅ Accepté", refuse: "❌ Refusé" };
+            let html = "";
+            data.inscriptions.forEach(ins => {
+                const d = new Date(ins.created_at).toLocaleDateString("fr-FR");
+                html += `
+                <div class="result-card ${ins.statut}">
+                    <div class="info">
+                        <div class="name">${ins.prenom} ${ins.nom}</div>
+                        <div class="club">📌 ${ins.club_desire}</div>
+                        <div class="date">Inscrit le ${d}</div>
+                    </div>
+                    <span class="badge ${ins.statut}">${labels[ins.statut]}</span>
+                </div>`;
+            });
+            result.innerHTML = html;
+        })
+        .catch(() => {
+            result.innerHTML = `<div class="statut-error">❌ Erreur de connexion au serveur.</div>`;
+        });
+}
+
+["checkCnie","checkEmail"].forEach(id => {
+    document.getElementById(id).addEventListener("keydown", e => {
+        if (e.key === "Enter") verifierStatut();
+    });
+});
+
+document.getElementById("memberForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    fetch("save_inscription.php", { method: "POST", body: new FormData(this) })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            let ok = document.getElementById("successMsg");
+            ok.style.display = "block";
+            setTimeout(() => { ok.style.display = "none"; }, 3000);
+            document.getElementById("memberForm").reset();
+        } else {
+            document.getElementById("errorText").textContent = data.message;
+            let err = document.getElementById("errorMsg");
+            err.style.display = "block";
+            setTimeout(() => { err.style.display = "none"; }, 4000);
+        }
+    })
+    .catch(() => alert("Erreur de connexion au serveur."));
+});
+</script>
+
+</body>
+</html>
