@@ -139,11 +139,4 @@ $password = "";
 
 ---
 
-## 👥 Auteurs
-
-Projet réalisé par :
-- **Malak Elkadaoui**
-- **Imane Elbahloul**
-- **Assiya Khouna**
-
 *Université Cadi Ayyad — Av. Abdelkrim Khattabi, B.P. 511 - 40000*
